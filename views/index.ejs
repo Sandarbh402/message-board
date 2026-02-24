@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    
+    <a href="/new">Add a New Message</a>
+    <hr>
+    
+    <ul>
+        <% messages.forEach(function(msg, index) { %>
+            <li>
+                <strong>User:</strong> <%= msg.user %> <br>
+                <strong>Message:</strong> <%= msg.text %> <br>
+                <em><small>Added: <%= msg.added %></small></em> <br>
+                <a href="/messages/<%=index %>">Click for message details</a>
+            </li>
+            <br>
+        <% }); %>
+    </ul>
+</body>
+</html>
